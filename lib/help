@@ -1,0 +1,52 @@
+SeqWordSniffer v3.1
+Author: Oleg N. Reva (oleg.reva@up.ac.za)
+
+Usage:
+  python run.py [options]
+
+Without options, SeqWordSniffer processes all supported genome files
+in the default ./input folder.
+
+IMPORTANT:
+Each input file must contain a single genome sequence.
+Files containing multiple sequences will be ignored.
+
+Options:
+  -h, -H, --help        Show this help message and exit.
+  -V, --version         Show program version and exit.
+  -M, --menu            Open the interactive parameter menu.
+
+  -p <folder>           Project subfolder within input/output folders.
+  -i <folder>           Input folder [default: input].
+  -o <folder>           Output folder [default: output].
+
+  -u <yes|no>           Use BLASTN to filter rrn clusters [default: yes].
+  -n <yes|no>           Search for tRNA genes at GI borders [default: no].
+
+  -l <integer>          Main sliding-window length [default: 8000].
+  -b <integer>          Large sliding-window step [default: 2000].
+  -m <integer>          Medium sliding-window step [default: 500].
+  -s <integer>          Small sliding-window step [default: 100].
+
+  -e <mode>             GI border refinement method [default: Contrasting/Iteration].
+                        Modes: No, Contrasting, Iteration,
+                        Contrasting/Iteration.
+
+  -f <format>           Save detected GI sequences [default: no].
+                        Formats: no, fasta, gbk, gbk+fasta.
+
+  -v <yes|no>           Save SVG plot [default: yes].
+
+Examples:
+  python run.py
+  python run.py -p Salmonella
+  python run.py -p Salmonella -f gbk+fasta
+  python run.py -i genomes -o results -l 10000
+
+Project folders:
+  python run.py -p Salmonella
+
+uses:
+  input/Salmonella     as the input folder
+  output/Salmonella    as the output folder
+
